@@ -10,6 +10,7 @@ ground_level = 333
 left_limit, right_limit = 0, 800
 vector_coords = []
 game_over = False
+start_menu = True
 
 screen = pygame.display.set_mode((right_limit - left_limit, 400))
 
@@ -194,6 +195,16 @@ for i in range(3):
         tiles.append(tile)
         used.append(start)
 
+#Music
+pygame.mixer.init(frequency=16000)
+beginning = r"D:\Project - XII CS\Pixl\beginning.mp3"
+adventure = r"D:\Project - XII CS\Pixl\adventure.mp3"
+death = r"D:\Project - XII CS\Pixl\death.mp3"
+
+pygame.mixer.music.load(beginning)
+pygame.mixer.music.play(-1)
+
+#Movement
 right_movement, left_movement = False, False
 
 g = 4 #Denotes real world gravity
@@ -339,6 +350,14 @@ def enemy_movement(enemy: Enemy, p: Player):
         if enemy.rect.colliderect(p.rect):
             global game_over
             game_over = True
+
+            print("RED FLOATERS KILLED YOU!!!")
+            
+            pygame.mixer.music.load(death)
+            pygame.mixer.music.play(-1)
+
+            p.rect.x = left_limit
+
         return
 
     enemy_ylevel = enemy.rect.bottomleft[1]
@@ -463,12 +482,12 @@ wave_defeated = False
 all_inserted = False
 inserted = []
 _inserted = 0
-start_menu = True
 won = False
         
 while True:
     """POSITIONING IN PYGAME: Later blits are placed on upper layers"""
     load_bg(level)
+
     if level == 0:
         screen.blit(bg0.image, (0, 0))
 
@@ -590,6 +609,8 @@ while True:
 
             elif 362 <= p.rect.x <= 434:
                 won = True
+                pygame.mixer.music.load(beginning)
+                pygame.mixer.music.play(-1)
 
         else:
             p_ground_level = 320
@@ -679,9 +700,15 @@ while True:
                     p.destination_coords = None
                     game_over = False
 
+                    pygame.mixer.music.load()
+
                 if start_menu and event.key == pygame.K_RETURN:
                     level = 0
                     start_menu = False
+
+                    #Update music
+                    pygame.mixer.music.load(adventure)
+                    pygame.mixer.music.play(-1)
 
                 if level == 0:
                     print("LEVEL 0: PRESS C TO COLLECT ITEMS")

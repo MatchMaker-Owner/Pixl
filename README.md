@@ -40,11 +40,6 @@ K - allows you to insert items automatically near slots in throne room.
 
 ### 1. Get the code
 
-```bash
-https://github.com/MatchMaker-Owner/Pixl.git
-cd Pixl
-```
-
 ### 2. (Recommended) create a virtual environment
 
 ```bash
