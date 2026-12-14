@@ -114,14 +114,15 @@ class BackGround:
     def __init__(self):
         self.image = None
 
-level = 0
-p = Player()
-
 class Obj:
     def __init__(self, name, img):
         self.name = name
         self.img = img
 
+
+level = 0
+
+#Objects
 img = pygame.image.load("sword-frame-filled.png")
 img = pygame.transform.scale(img, (34, 28))
 sword = Obj("sword", img)
@@ -138,53 +139,43 @@ img = pygame.image.load("crystal-frame-filled.png")
 img = pygame.transform.scale(img, (34, 28))
 crystal = Obj("crystal", img)
 
+#Config
 vector_attack = 1
 init_attack_coords = (0, 0)
 final_coords = (0, 0)
-attacking = False
+
+#Lists
 vectors = []
-grouped_vector_movement_coords = None
+all_hostile_rects = [] #Contains enemy obj except player's
+tiles = []
 
-raw_enemy = pygame.image.load(r"enemy_red_100_by_100.png")
-movement = -1 #-1 -> left, 1 -> right, 0 -> for neutral
-step = 2
+#Player
+p = Player()
 
-#raw_bg = pygame.image.load(r"") #Template background
+#Backgrounds
 bg0 = BackGround()
 bg1 = BackGround()
 bg2 = BackGround()
 bg3 = BackGround()
 bg4 = BackGround()
 
-#bg3.image = pygame.transform.scale(raw_bg, (800, 400)).convert_alpha()
-
-projectiles = []
-proj_speed = 10
-    
-all_hostile_rects = [] #Contains enemy obj except player's
+#Enemies
+raw_enemy = pygame.image.load(r"enemy_red_100_by_100.png")
 for i in range(12):
     x_decrement = random.randrange(100, 600)
-    #y_decrement = random.randrange(0, 200)
     y_decrement = random.randrange(100, 200)
     enemy_obj = Enemy(raw_enemy, x_decrement, ground_level - y_decrement)
     all_hostile_rects.append(enemy_obj)
 
-tiles = []
-used = []
-
+#Tiles
 tile1 = pygame.image.load(r"tile_map-layer1.jpg") #Used in all the levels
 tile1 = pygame.transform.smoothscale(tile1, (10, 10))
 
 tile2 = pygame.image.load(r"tile_map-layer2.jpg")
 tile2 = pygame.transform.smoothscale(tile2, (10, 10))
 
+#Grounds
 ground_levels = (260, 240, 220)
-
-level1_ground = [[], [], [], []] #one list for each level
-level2_ground = []
-level3_ground = []
-level4_ground = []
-
 starts = (100, 200, 300)
 
 for i in range(3):
@@ -193,7 +184,6 @@ for i in range(3):
         tile = pygame.rect.Rect(start, ground_levels[i], 10, 10)
         start += 10
         tiles.append(tile)
-        used.append(start)
 
 #Music
 pygame.mixer.init(frequency=16000)
@@ -700,7 +690,8 @@ while True:
                     p.destination_coords = None
                     game_over = False
 
-                    pygame.mixer.music.load()
+                    pygame.mixer.music.load(adventure)
+                    pygame.mixer.music.play(-1)
 
                 if start_menu and event.key == pygame.K_RETURN:
                     level = 0
